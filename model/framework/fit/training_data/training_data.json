@@ -1,0 +1,39 @@
+{
+  "eos_id": "eos9gg2",
+  "slug": "chemical-space-projections-drugbank",
+  "task": "Representation",
+  "subtask": "Projection",
+  "status": "extracted",
+  "caveat": "Coordinates show where a molecule falls relative to 11,908 DrugBank molecules, not a property, and can't be compared with projections fitted on another library. The list appears to be all of DrugBank with a structure, not only approved and investigational drugs.",
+  "licence_note": "DrugBank gives its full database under CC BY-NC 4.0, for non-commercial use, and only some subsets under CC0. The licence values are copied from the October record and are under review.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "full",
+  "data_match": "exact",
+  "libraries": [
+    {
+      "name": "drugbank-structures",
+      "status": "stored",
+      "dataset_role": "reference-set",
+      "dataset": "DrugBank, every drug with a structure (release not recorded, probably 5.1.12)",
+      "file": "data/drugbank_reference.csv",
+      "n_rows": 11908,
+      "label_type": "none",
+      "n_unparseable_smiles": 0,
+      "source": "https://eosvc-models-public.s3.amazonaws.com/eos9gg2/model/framework/fit/data/drugbank_inchikeys.csv",
+      "dataset_url": "https://go.drugbank.com/releases/latest",
+      "data_license": "CC-BY-NC-4.0",
+      "data_license_source": "https://go.drugbank.com/releases/latest#open-data",
+      "data_license_basis": "database-terms",
+      "reason": "The PCA (100 components), the UMAP and the t-SNE on those components, and the three scalers that bring the coordinates to the range -1 to 1 were fitted on these molecules.",
+      "evidence": "fit/00_fit.py in eosvc; model/framework/code/main.py; the six files of model/checkpoints, read without loading them: 11,908 samples in the PCA and the scalers. The stored SMILES, embedded with eosce 0.2.0 and projected with the shipped PCA, give all 11,908 rows of the training matrix kept in umap.joblib and tsne.joblib, in the same order (largest difference 6e-6). Origin of the list: ersilia-os/sars-cov-2-chemspace data/drugbank_smiles.csv, commit 8199e09868b94a9714f56ae83913a0f91b0e5876, and data/drugbank_inchikeys.csv in the same repository, the same file as the source",
+      "confidence": "high",
+      "note": "Embeddings: Ersilia Compound Embeddings (eos2gw4), 1,024 values, from eosce 0.2.0 in both models. New molecules are placed on the fixed projections, next to their nearest DrugBank molecules, whose embeddings are kept in the checkpoints. The stored file also has the InChIKey, which the fit does not use. The release is not recorded. The newest entry is DB18716 and the list was in Git by 25 July 2024, which points to DrugBank 5.1.12 of March 2024 (inferred). The list is the 11,908 of 11,925 DrugBank structures that RDKit can read and that have an InChIKey; 6 rows are repeats. It is the list of eos78ao without seven metal complexes."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest and provenance tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-29"
+  }
+}
